@@ -1,0 +1,18 @@
+name: Full Mark retention
+on:
+  schedule:
+    - cron: '17 1 * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  retention:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Apply the configured inactivity window
+        run: |
+          curl --fail-with-body --retry 2 --max-time 25 \
+            -H 'Content-Type: application/json' \
+            -H 'apikey: sb_publishable_4ivSNPIwfVunrbOHgFeP_g_9ybg_Uii' \
+            --data '{"action":"retention"}' \
+            'https://pyylanzhgwiykgvudorg.supabase.co/rest/v1/rpc/fullmark_public'

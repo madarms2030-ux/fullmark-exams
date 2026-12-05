@@ -19,7 +19,7 @@ export async function login(email,password){
  const a=await call('/auth/v1/token?grant_type=password',{email,password});remember(a);
 }
 export async function signup(email,password){
- return call('/auth/v1/signup',{email,password});
+ const data=await call('/auth/v1/signup',{email,password});remember(data);return data;
 }
 export async function resend(email){return call('/auth/v1/resend',{type:'signup',email})}
 export async function requestRecovery(email,challenge){

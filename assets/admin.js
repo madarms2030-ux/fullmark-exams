@@ -1,6 +1,6 @@
-import {rpc} from './api.js';
-import {$,html,fmt,show,status,explain,bars,modal,names} from './ui.js';
-import {workbook,csv,download} from './export.js';
+import {rpc} from './api.js?v=grade9-1';
+import {$,html,fmt,show,status,explain,bars,modal,names} from './ui.js?v=grade9-1';
+import {workbook,csv,download} from './export.js?v=grade9-1';
 let filter={q:'',school:'',marketing:false,offset:0};
 const metric=(n,t)=>'<article class="card"><b class="score">'+fmt(n)+'</b><small>'+t+'</small></article>';
 export async function dashboard(){

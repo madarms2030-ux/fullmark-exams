@@ -1,5 +1,5 @@
-import {rpc,publicRpc} from './api.js';
-import {$,html,fmt,names,tips,titles,labels,show,status,explain,modal} from './ui.js';
+import {rpc,publicRpc} from './api.js?v=grade9-1';
+import {$,html,fmt,names,tips,titles,labels,show,status,explain,modal} from './ui.js?v=grade9-1';
 let active=null,timer,debounce,pending,change=0,dirty=false,collision=false,navOpen=false;
 const guestKey=model=>'fullmark.practice.'+model;
 function loadGuest(model){try{return JSON.parse(sessionStorage.getItem(guestKey(model))||'null')}catch{return null}}

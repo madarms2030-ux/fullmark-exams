@@ -1,7 +1,7 @@
-import {logged,login,signup,resend,logout,rpc,publicRpc,requestRecovery,exchange,changePassword} from './api.js';
-import {openExam,abandon,isActive,flushBeforeLogout,guestState,importGuest} from './quiz.js';
-import {$,html,fmt,titles,num,show,status,modal,explain} from './ui.js';
-import {dashboard} from './admin.js';
+import {logged,login,signup,resend,logout,rpc,publicRpc,requestRecovery,exchange,changePassword} from './api.js?v=grade9-1';
+import {openExam,abandon,isActive,flushBeforeLogout,guestState,importGuest} from './quiz.js?v=grade9-1';
+import {$,html,fmt,titles,num,show,status,modal,explain} from './ui.js?v=grade9-1';
+import {dashboard} from './admin.js?v=grade9-1';
 const admin=document.body.dataset.admin==='true',params=new URL(location.href).searchParams;
 const uuid=s=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s||'')?s:'';
 const channel=s=>['telegram','whatsapp','copy','native','google','instagram','website','tiktok','social','email','campaign','referral','organic'].includes(s)?s:'direct';

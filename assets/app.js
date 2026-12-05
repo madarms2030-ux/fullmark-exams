@@ -91,6 +91,12 @@ function copyFallback(value){modal('<h2>رابط دعوتك</h2><input id="copyL
 function auth(mode){
  screen='auth';const creating=mode==='signup',recover=mode==='recover';
  show('<section class="panel"><span class="eyebrow">'+(admin?'إدارة فل مارك':'حساب ولي الأمر')+'</span><h1>'+(creating?'إنشاء حساب':recover?'استعادة كلمة المرور':'تسجيل الدخول')+'</h1><p>'+(creating?'استخدم بريد ولي الأمر لفتح النموذج الثاني وحفظ التقدم.':recover?'استخدم البريد المرتبط بالحساب. افتح رابط الاستعادة في المتصفح الذي تبدأ منه الآن.':'ادخل بنفس بريدك لاستعادة النماذج والنتائج من أي جهاز.')+'</p><form id="authForm" class="form"><label>بريد ولي الأمر<input dir="ltr" id="mail" type="email" autocomplete="email" required maxlength="254"></label>'+(!recover?'<label>كلمة المرور<input id="password" dir="ltr" type="password" autocomplete="'+(creating?'new-password':'current-password')+'" '+(creating?'minlength="10"':'')+' required></label>'+(creating?'<small>١٠ أحرف على الأقل.</small>':''):'')+''+(creating?'<label class="check"><input id="signupConsent" type="checkbox" required>أنا ولي الأمر وأوافق على إنشاء الحساب وحفظ تقدّم الطالب. <button type="button" class="textbtn" id="signupPolicy">الخصوصية</button></label>':'')+'<div class="row"><button id="submitAuth">'+(creating?'إرسال رسالة التحقق':recover?'إرسال رابط الاستعادة':'دخول')+'</button><button type="button" id="switch" class="subtle">'+(creating||recover?'لدي حساب':'إنشاء حساب')+'</button></div></form><div class="row">'+(mode==='login'?'<button class="textbtn" id="forgot">نسيت كلمة المرور</button><button class="textbtn" id="resend">إعادة إرسال التحقق</button>':'')+'<button class="textbtn" id="home">العودة للنماذج</button></div></section>');
+ if(creating){
+  const notice=document.createElement('p');
+  notice.className='notice';
+  notice.textContent='التسجيل العام ينتظر تفعيل بريد التحقق. إذا كان لديك حساب موثّق فاختر «لدي حساب». الاختبار الأول وتقريره متاحان للجميع.';
+  $('authForm').before(notice);
+ }
  if($('signupPolicy')){
   $('signupPolicy').onclick=privacy;
   $('signupConsent').closest('label').insertAdjacentHTML('beforebegin','<details><summary>تخصيص التقرير والتواصل (اختياري)</summary><label>اسم الطالب الأول<input id="firstName" maxlength="80"></label><label>المدرسة<input id="schoolName" minlength="2" maxlength="150"></label><label>جوال ولي الأمر<input id="guardianPhone" type="tel" maxlength="18" dir="ltr"></label><label class="check"><input type="checkbox" id="offers">أرغب في تلقي عروض معلم دوت كوم</label></details>');
